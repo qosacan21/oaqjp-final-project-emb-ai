@@ -10,17 +10,17 @@ def emotion_detector(text_to_analyze):
     if response.status_code == 200:
         formatted_data = response.json()
         emotions = formatted_data["emotionPredictions"][0]["emotion"]
-        anger = emotions["anger"]
-        disgust = emotions["disgust"]
-        fear = emotions["fear"]
-        joy = emotions["joy"]
-        sadness = emotions["sadness"]
+        anger_score = emotions["anger"]
+        disgust_score = emotions["disgust"]
+        fear_score = emotions["fear"]
+        joy_score = emotions["joy"]
+        sadness_score = emotions["sadness"]
         return {
-            'anger':anger,
-            'disgust':disgust,
-            'fear':fear,
-            'joy':joy,
-            'sadness':sadness
+            'anger':anger_score,
+            'disgust':disgust_score,
+            'fear':fear_score,
+            'joy':joy_score,
+            'sadness':sadness_score
         }, 200
     else:
         return {
